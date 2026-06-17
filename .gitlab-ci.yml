@@ -1,0 +1,85 @@
+stages:
+  - test
+  - build
+  - sonar
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.cache/npm"
+  SONAR_USER_HOME: "$CI_PROJECT_DIR/.sonar"
+  GIT_DEPTH: "0"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .cache/pip/
+    - .cache/npm/
+    - .sonar/cache/
+
+backend:test:
+  stage: test
+  image: python:3.10-slim
+  before_script:
+    - cd src/backend
+    - python -m pip install --upgrade pip
+    - python -m pip install -e ".[dev]"
+  script:
+    - pytest
+    - alembic upgrade head --sql > ../../docs/database/2.3.0-beta1/alembic_upgrade_to_head.sql
+  coverage: '/TOTAL\s+\d+\s+\d+\s+(\d+%)/'
+  artifacts:
+    when: always
+    paths:
+      - src/backend/coverage.xml
+      - docs/database/2.3.0-beta1/alembic_upgrade_to_head.sql
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: src/backend/coverage.xml
+
+frontend-client:test:
+  stage: test
+  image: node:20-alpine
+  before_script:
+    - cd src/frontend/client
+    - npm ci
+  script:
+    - npm run test:ci -- --coverage --watch=false
+    - npm run coverage:normalize
+  coverage: '/All files[^|]*\|[^|]*\s+([\d.]+)/'
+  artifacts:
+    when: always
+    paths:
+      - src/frontend/client/coverage/
+      - src/frontend/client/junit.xml
+    reports:
+      junit: src/frontend/client/junit.xml
+
+frontend-platform:build:
+  stage: build
+  image: node:20-alpine
+  before_script:
+    - cd src/frontend/platform
+    - npm ci
+  script:
+    - npm run build
+
+sonarqube:
+  stage: sonar
+  image:
+    name: sonarsource/sonar-scanner-cli:4.8
+    entrypoint: [""]
+  needs:
+    - job: backend:test
+      artifacts: true
+    - job: frontend-client:test
+      artifacts: true
+  script:
+    - test -s src/backend/coverage.xml
+    - test -s src/frontend/client/coverage/lcov.info
+    - grep -q "<coverage" src/backend/coverage.xml
+    - grep -q "^SF:" src/frontend/client/coverage/lcov.info
+    - sonar-scanner
+  rules:
+    - if: '$SONAR_HOST_URL && $SONAR_TOKEN'
+    - when: never

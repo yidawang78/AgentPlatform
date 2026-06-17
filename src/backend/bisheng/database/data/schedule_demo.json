@@ -1,0 +1,324 @@
+{
+  "resources": [
+    {
+      "id": "demo-res-terminal-001",
+      "name": "终端质检工作站-01",
+      "node_type": "terminal",
+      "device_type": "workstation",
+      "ip": "10.10.1.21",
+      "region": "华东-产线A",
+      "status": "online",
+      "capabilities": ["vision", "ocr", "local-inference"],
+      "cpu_usage": 42,
+      "gpu_usage": 18,
+      "memory_usage": 55,
+      "privacy_level": 5,
+      "network_latency_ms": 12,
+      "cache_keys": ["qc-model-v2", "ocr-template-a"],
+      "extra_data": {
+        "owner": "质量检测组",
+        "scene": "本地视觉质检"
+      }
+    },
+    {
+      "id": "demo-res-terminal-002",
+      "name": "移动巡检终端-07",
+      "node_type": "terminal",
+      "device_type": "tablet",
+      "ip": "10.10.1.77",
+      "region": "华南-园区巡检",
+      "status": "busy",
+      "capabilities": ["sensor-fusion", "local-inference"],
+      "cpu_usage": 68,
+      "gpu_usage": 6,
+      "memory_usage": 61,
+      "privacy_level": 4,
+      "network_latency_ms": 28,
+      "cache_keys": ["inspection-rules"],
+      "extra_data": {
+        "owner": "现场运维组",
+        "scene": "移动巡检"
+      }
+    },
+    {
+      "id": "demo-res-edge-001",
+      "name": "边缘节点-上海-01",
+      "node_type": "edge",
+      "device_type": "edge-server",
+      "ip": "10.20.8.11",
+      "region": "华东-上海",
+      "status": "online",
+      "capabilities": ["vision", "rag", "routing", "gpu-inference"],
+      "cpu_usage": 35,
+      "gpu_usage": 46,
+      "memory_usage": 58,
+      "privacy_level": 4,
+      "network_latency_ms": 18,
+      "cache_keys": ["qc-model-v2", "kb-factory", "embedding-hot"],
+      "extra_data": {
+        "owner": "边缘计算组",
+        "scene": "区域推理加速"
+      }
+    },
+    {
+      "id": "demo-res-edge-002",
+      "name": "边缘节点-深圳-02",
+      "node_type": "edge",
+      "device_type": "edge-server",
+      "ip": "10.21.5.12",
+      "region": "华南-深圳",
+      "status": "maintenance",
+      "capabilities": ["vision", "asr", "routing"],
+      "cpu_usage": 12,
+      "gpu_usage": 0,
+      "memory_usage": 24,
+      "privacy_level": 4,
+      "network_latency_ms": 35,
+      "cache_keys": ["asr-cn-base"],
+      "extra_data": {
+        "owner": "边缘计算组",
+        "scene": "维护窗口"
+      }
+    },
+    {
+      "id": "demo-res-cloud-001",
+      "name": "云端 GPU 集群-A",
+      "node_type": "cloud",
+      "device_type": "gpu-cluster",
+      "ip": "172.16.30.5",
+      "region": "华北-云一区",
+      "status": "online",
+      "capabilities": ["gpu-inference", "training", "batch", "rag"],
+      "cpu_usage": 58,
+      "gpu_usage": 63,
+      "memory_usage": 71,
+      "privacy_level": 3,
+      "network_latency_ms": 64,
+      "cache_keys": ["foundation-model", "kb-factory", "embedding-hot"],
+      "extra_data": {
+        "owner": "云平台组",
+        "scene": "大模型推理与训练"
+      }
+    },
+    {
+      "id": "demo-res-cloud-002",
+      "name": "云端批处理池-B",
+      "node_type": "cloud",
+      "device_type": "cpu-pool",
+      "ip": "172.16.31.8",
+      "region": "华东-云二区",
+      "status": "offline",
+      "capabilities": ["batch", "etl", "report"],
+      "cpu_usage": 0,
+      "gpu_usage": 0,
+      "memory_usage": 0,
+      "privacy_level": 2,
+      "network_latency_ms": 0,
+      "cache_keys": ["report-template"],
+      "extra_data": {
+        "owner": "云平台组",
+        "scene": "离线维护"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "demo-task-vision-qc",
+      "name": "产线视觉质检推理",
+      "description": "对产线图像进行缺陷识别，优先命中本地质检模型缓存。",
+      "task_type": "inference",
+      "urgency": 5,
+      "privacy_level": 4,
+      "required_capabilities": ["vision", "gpu-inference"],
+      "estimated_cpu": 18,
+      "estimated_gpu": 22,
+      "estimated_memory": 24,
+      "prefer_cache_keys": ["qc-model-v2"],
+      "payload": {
+        "batch_size": 64,
+        "source": "line-a-camera"
+      },
+      "status": "dispatched",
+      "result_ref": "demo://dispatch/vision-qc"
+    },
+    {
+      "id": "demo-task-rag-support",
+      "name": "设备知识库问答",
+      "description": "设备维修知识库检索增强问答，优先选择低延迟边缘节点。",
+      "task_type": "rag",
+      "urgency": 3,
+      "privacy_level": 3,
+      "required_capabilities": ["rag"],
+      "estimated_cpu": 12,
+      "estimated_gpu": 0,
+      "estimated_memory": 18,
+      "prefer_cache_keys": ["kb-factory"],
+      "payload": {
+        "knowledge_base": "factory-maintenance"
+      },
+      "status": "pending",
+      "result_ref": ""
+    },
+    {
+      "id": "demo-task-private-inspection",
+      "name": "高隐私巡检数据分析",
+      "description": "包含敏感设备数据，只允许终端或边缘节点处理。",
+      "task_type": "analysis",
+      "urgency": 4,
+      "privacy_level": 5,
+      "required_capabilities": ["local-inference"],
+      "estimated_cpu": 20,
+      "estimated_gpu": 4,
+      "estimated_memory": 20,
+      "prefer_cache_keys": ["inspection-rules"],
+      "payload": {
+        "privacy": "strict"
+      },
+      "status": "dispatched",
+      "result_ref": "demo://dispatch/private-inspection"
+    },
+    {
+      "id": "demo-task-heavy-training",
+      "name": "超大训练任务预检",
+      "description": "资源需求超过当前在线节点余量，用于演示调度失败状态。",
+      "task_type": "training",
+      "urgency": 2,
+      "privacy_level": 2,
+      "required_capabilities": ["training"],
+      "estimated_cpu": 95,
+      "estimated_gpu": 95,
+      "estimated_memory": 95,
+      "prefer_cache_keys": ["foundation-model"],
+      "payload": {
+        "epochs": 3
+      },
+      "status": "failed",
+      "result_ref": ""
+    }
+  ],
+  "runs": [
+    {
+      "id": "demo-run-vision-qc-001",
+      "task_id": "demo-task-vision-qc",
+      "resource_id": "demo-res-edge-001",
+      "resource_name": "边缘节点-上海-01",
+      "score": 91.4,
+      "decision": {
+        "privacy_score": 30,
+        "load_score": 31.3,
+        "network_score": 9.8,
+        "urgency_score": 15,
+        "cache_score": 8,
+        "cost_penalty": 0,
+        "matched_capabilities": ["vision", "gpu-inference"]
+      },
+      "status": "dispatched"
+    },
+    {
+      "id": "demo-run-private-inspection-001",
+      "task_id": "demo-task-private-inspection",
+      "resource_id": "demo-res-terminal-002",
+      "resource_name": "移动巡检终端-07",
+      "score": 84.2,
+      "decision": {
+        "privacy_score": 30,
+        "load_score": 26.6,
+        "network_score": 8.6,
+        "urgency_score": 12,
+        "cache_score": 8,
+        "cost_penalty": 0,
+        "matched_capabilities": ["local-inference"]
+      },
+      "status": "dispatched"
+    }
+  ],
+  "logs": [
+    {
+      "task_id": "demo-task-vision-qc",
+      "run_id": "demo-run-vision-qc-001",
+      "level": "info",
+      "message": "任务已调度到 边缘节点-上海-01",
+      "detail": {
+        "reason": "能力匹配、缓存命中、边缘延迟低"
+      }
+    },
+    {
+      "task_id": "demo-task-private-inspection",
+      "run_id": "demo-run-private-inspection-001",
+      "level": "info",
+      "message": "任务已调度到 移动巡检终端-07",
+      "detail": {
+        "reason": "满足高隐私约束并命中巡检规则缓存"
+      }
+    },
+    {
+      "task_id": "demo-task-heavy-training",
+      "run_id": "",
+      "level": "error",
+      "message": "未找到满足隐私、能力和资源约束的可用节点",
+      "detail": {
+        "required_capabilities": ["training"],
+        "required_gpu": 95
+      }
+    }
+  ],
+  "compute_jobs": [
+    {
+      "id": "demo-job-nightly-train",
+      "name": "夜间增量训练",
+      "description": "使用云端 GPU 集群进行小批量增量训练。",
+      "required_cpu": 24,
+      "required_gpu": 20,
+      "required_memory": 32,
+      "priority": 4,
+      "payload": {
+        "dataset": "factory-qc-delta"
+      },
+      "status": "dispatched"
+    },
+    {
+      "id": "demo-job-report-batch",
+      "name": "日报批量生成",
+      "description": "汇总多区域任务调度结果生成日报。",
+      "required_cpu": 18,
+      "required_gpu": 0,
+      "required_memory": 16,
+      "priority": 2,
+      "payload": {
+        "report_type": "daily"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "demo-job-gpu-saturation",
+      "name": "GPU 压测任务",
+      "description": "用于演示资源不足的失败算力任务。",
+      "required_cpu": 80,
+      "required_gpu": 80,
+      "required_memory": 80,
+      "priority": 1,
+      "payload": {
+        "benchmark": true
+      },
+      "status": "failed"
+    }
+  ],
+  "allocations": [
+    {
+      "id": "demo-allocation-nightly-train",
+      "job_id": "demo-job-nightly-train",
+      "resource_id": "demo-res-cloud-001",
+      "allocated_cpu": 24,
+      "allocated_gpu": 20,
+      "allocated_memory": 32,
+      "strategy": "least_loaded",
+      "status": "dispatched",
+      "decision": {
+        "available_cpu": 42,
+        "available_gpu": 37,
+        "available_memory": 29,
+        "strategy": "least_loaded"
+      }
+    }
+  ]
+}

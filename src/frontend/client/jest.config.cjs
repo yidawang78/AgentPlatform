@@ -1,0 +1,58 @@
+module.exports = {
+  roots: ['<rootDir>/src'],
+  cacheDirectory: '<rootDir>/.jest-cache',
+  testEnvironment: 'jsdom',
+  testEnvironmentOptions: {
+    url: 'http://localhost:3080',
+  },
+  collectCoverage: true,
+  collectCoverageFrom: [
+    'src/**/*.{js,jsx,ts,tsx}',
+    '!<rootDir>/node_modules/',
+    '!src/App.jsx',
+    '!src/main.jsx',
+    '!src/a11y/**',
+    '!src/assets/**',
+    '!src/components/**',
+    '!src/config/**',
+    '!src/hooks/**',
+    '!src/i18n.{js,jsx,ts,tsx}',
+    '!src/layouts/**',
+    '!src/locales/**',
+    '!src/pages/**',
+    '!src/Providers/**',
+    '!src/routes/**',
+    '!src/style/**',
+    '!src/**/*.css.d.ts',
+    '!src/**/*.d.ts',
+  ],
+  coveragePathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/test/setupTests.js'],
+  coverageThreshold: {
+    global: {
+      branches: 50,
+      functions: 50,
+      lines: 50,
+      statements: 50,
+    },
+  },
+  moduleNameMapper: {
+    '\\.(css)$': 'identity-obj-proxy',
+    '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
+      'jest-file-loader',
+    '^test/(.*)$': '<rootDir>/test/$1',
+    '^~/(.*)$': '<rootDir>/src/$1',
+    '^~/data-provider/data-provider/src/react-query$': '<rootDir>/../node_modules/~/data-provider/data-provider/src/src/react-query',
+  },
+  restoreMocks: true,
+  testResultsProcessor: 'jest-junit',
+  coverageReporters: ['text', 'cobertura', 'lcov'],
+  transform: {
+    '\\.[jt]sx?$': 'babel-jest',
+    '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
+      'jest-file-loader',
+  },
+  transformIgnorePatterns: ['node_modules/?!@zattoo/use-double-click'],
+  preset: 'ts-jest',
+  setupFilesAfterEnv: ['@testing-library/jest-dom/extend-expect', '<rootDir>/test/setupTests.js'],
+  clearMocks: true,
+};

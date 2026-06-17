@@ -1,0 +1,17 @@
+<svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 单个圆点的线性渐变：左白 → 右橙（水平方向） -->
+    <linearGradient id="dotGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" /> <!-- 圆点左侧纯白色 -->
+      <stop offset="100%" stop-color="#ff9f43" /> <!-- 圆点右侧主橙色 -->
+    </linearGradient>
+    
+    <!-- 圆点阵列图案（应用左白右橙的水平渐变） -->
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="url(#dotGradient)" />
+    </pattern>
+  </defs>
+  
+  <!-- 渲染带水平渐变的圆点背景 -->
+  <rect width="100%" height="100%" fill="url(#dots)" />
+</svg>

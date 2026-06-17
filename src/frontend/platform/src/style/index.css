@@ -1,0 +1,480 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.agentplatform-loader {
+  aspect-ratio: 1;
+  --agentplatform-loader-color: hsl(188 92% 42%);
+  --g: conic-gradient(from -90deg at 10px 10px, var(--agentplatform-loader-color) 90deg, #0000 0);
+  background: var(--g), var(--g), var(--g);
+  background-size: 50% 50%;
+  animation: agentplatform-loader-l19 1s infinite;
+}
+
+.agentplatform-loader-default {
+  width: 60px;
+}
+
+@keyframes agentplatform-loader-l19 {
+  0% {
+    background-position: 0 0, 10px 10px, 20px 20px;
+  }
+
+  33% {
+    background-position: 10px 10px;
+  }
+
+  66% {
+    background-position: 0 20px, 10px 10px, 20px 0;
+  }
+
+  100% {
+    background-position: 0 0, 10px 10px, 20px 20px;
+  }
+}
+
+.dark .multi-agent-night-surface,
+.dark .schedule-night-surface {
+  background-color: var(--background-main-content) !important;
+  color: #e5e7eb !important;
+}
+
+.dark .multi-agent-night-surface .bg-white,
+.dark .multi-agent-night-surface .bg-white\/95,
+.dark .multi-agent-night-surface .bg-slate-50,
+.dark .schedule-night-surface .bg-white,
+.dark .schedule-night-surface .bg-slate-50,
+.dark .schedule-night-surface .bg-gray-50 {
+  background-color: #1f1f20 !important;
+}
+
+.dark .multi-agent-night-surface .bg-slate-100,
+.dark .multi-agent-night-surface .bg-gray-50,
+.dark .schedule-night-surface .bg-slate-100,
+.dark .schedule-night-surface .bg-gray-100 {
+  background-color: #2a2b2e !important;
+}
+
+.dark .multi-agent-night-surface .bg-orange-50,
+.dark .multi-agent-night-surface .bg-orange-50\/30,
+.dark .multi-agent-night-surface .bg-orange-50\/40,
+.dark .multi-agent-night-surface .bg-orange-50\/50,
+.dark .multi-agent-night-surface .bg-orange-50\/70 {
+  background-color: hsl(var(--primary) / 0.16) !important;
+}
+
+.dark .multi-agent-night-surface .bg-orange-100,
+.dark .multi-agent-night-surface .hover\:bg-orange-100:hover {
+  background-color: hsl(var(--primary) / 0.22) !important;
+}
+
+.dark .schedule-night-surface .bg-orange-50 {
+  background-color: hsl(var(--primary) / 0.16) !important;
+}
+
+.dark .schedule-night-surface .bg-orange-100 {
+  background-color: hsl(var(--primary) / 0.22) !important;
+}
+
+.dark .multi-agent-night-surface .bg-emerald-50,
+.dark .schedule-night-surface .bg-emerald-50,
+.dark .schedule-night-surface .bg-green-50 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+.dark .multi-agent-night-surface .bg-amber-50,
+.dark .schedule-night-surface .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+.dark .multi-agent-night-surface .border,
+.dark .multi-agent-night-surface .border-b,
+.dark .multi-agent-night-surface .border-slate-100,
+.dark .multi-agent-night-surface .border-slate-200,
+.dark .multi-agent-night-surface .border-dashed,
+.dark .schedule-night-surface .border,
+.dark .schedule-night-surface .border-b,
+.dark .schedule-night-surface .border-gray-300,
+.dark .schedule-night-surface .border-green-100,
+.dark .schedule-night-surface .border-slate-100,
+.dark .schedule-night-surface .border-slate-200,
+.dark .schedule-night-surface .border-dashed {
+  border-color: #303134 !important;
+}
+
+.dark .multi-agent-night-surface .text-slate-950,
+.dark .multi-agent-night-surface .text-slate-900,
+.dark .multi-agent-night-surface .text-gray-900,
+.dark .schedule-night-surface .text-gray-900,
+.dark .schedule-night-surface .text-slate-950,
+.dark .schedule-night-surface .text-slate-900 {
+  color: #f1f5f9 !important;
+}
+
+.dark .multi-agent-night-surface .text-slate-800,
+.dark .multi-agent-night-surface .text-slate-700,
+.dark .multi-agent-night-surface .text-slate-600,
+.dark .multi-agent-night-surface .text-gray-800,
+.dark .multi-agent-night-surface .text-gray-700,
+.dark .schedule-night-surface .text-gray-800,
+.dark .schedule-night-surface .text-gray-700,
+.dark .schedule-night-surface .text-slate-800,
+.dark .schedule-night-surface .text-slate-700,
+.dark .schedule-night-surface .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .multi-agent-night-surface .text-slate-500,
+.dark .multi-agent-night-surface .text-slate-400,
+.dark .multi-agent-night-surface .text-gray-500,
+.dark .multi-agent-night-surface .text-gray-400,
+.dark .schedule-night-surface .text-gray-500,
+.dark .schedule-night-surface .text-gray-400,
+.dark .schedule-night-surface .text-slate-500,
+.dark .schedule-night-surface .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.dark .multi-agent-night-surface input,
+.dark .multi-agent-night-surface select,
+.dark .multi-agent-night-surface textarea,
+.dark .schedule-night-surface input,
+.dark .schedule-night-surface select,
+.dark .schedule-night-surface textarea {
+  background-color: #252629 !important;
+  border-color: #3b3c40 !important;
+  color: #e5e7eb !important;
+}
+
+.dark .multi-agent-night-surface input::placeholder,
+.dark .multi-agent-night-surface textarea::placeholder,
+.dark .schedule-night-surface input::placeholder,
+.dark .schedule-night-surface textarea::placeholder {
+  color: #8b949e !important;
+}
+
+.dark .multi-agent-night-surface option,
+.dark .schedule-night-surface option {
+  background-color: #252629;
+  color: #e5e7eb;
+}
+
+.dark .multi-agent-night-surface table,
+.dark .schedule-night-surface table {
+  color: #d1d5db !important;
+}
+
+.dark .multi-agent-night-surface thead,
+.dark .schedule-night-surface thead {
+  background-color: #252629 !important;
+}
+
+.dark .multi-agent-night-surface tr,
+.dark .schedule-night-surface tr {
+  border-color: #303134 !important;
+}
+
+.dark .multi-agent-night-surface .hover\:bg-slate-50:hover,
+.dark .multi-agent-night-surface .hover\:bg-gray-50:hover,
+.dark .schedule-night-surface .hover\:bg-gray-50:hover,
+.dark .schedule-night-surface .hover\:bg-slate-50:hover {
+  background-color: #2f3033 !important;
+}
+
+.dark .schedule-night-surface .hover\:bg-orange-50\/30:hover,
+.dark .schedule-night-surface .hover\:bg-orange-50\/40:hover,
+.dark .schedule-night-surface .hover\:bg-orange-50\/50:hover,
+.dark .schedule-night-surface .hover\:bg-orange-100:hover {
+  background-color: hsl(var(--primary) / 0.14) !important;
+}
+
+.dark .multi-agent-night-surface .hover\:bg-orange-50:hover,
+.dark .multi-agent-night-surface .hover\:bg-orange-50\/30:hover,
+.dark .multi-agent-night-surface .hover\:bg-orange-50\/40:hover,
+.dark .multi-agent-night-surface .hover\:bg-orange-50\/50:hover {
+  background-color: hsl(var(--primary) / 0.14) !important;
+}
+
+.dark .multi-agent-night-surface .hover\:bg-orange-600:hover {
+  background-color: hsl(var(--primary) / 0.88) !important;
+}
+
+.dark .multi-agent-night-surface .border-orange-200,
+.dark .multi-agent-night-surface .hover\:border-orange-200:hover,
+.dark .multi-agent-night-surface .focus\:border-orange-300:focus,
+.dark .multi-agent-night-surface .focus-within\:border-orange-300:focus-within,
+.dark .multi-agent-night-surface .hover\:ring-orange-300:hover {
+  border-color: hsl(var(--primary) / 0.48) !important;
+}
+
+.dark .multi-agent-night-surface .hover\:ring-orange-300:hover {
+  --tw-ring-color: hsl(var(--primary) / 0.48) !important;
+}
+
+.dark .multi-agent-night-surface .text-orange-600,
+.dark .multi-agent-night-surface .text-orange-700,
+.dark .multi-agent-night-surface .text-orange-900 {
+  color: #bfdbfe !important;
+}
+
+.dark .multi-agent-night-surface .accent-orange-500 {
+  accent-color: hsl(var(--primary)) !important;
+}
+
+.dark .multi-agent-night-surface .hover\:bg-white:hover,
+.dark .schedule-night-surface .hover\:bg-white:hover {
+  background-color: #2f3033 !important;
+}
+
+.dark .multi-agent-night-surface svg.bg-white,
+.dark .schedule-night-surface svg.bg-white {
+  background-color: #17181a !important;
+}
+
+.dark .multi-agent-night-surface svg.bg-white line,
+.dark .schedule-night-surface svg.bg-white line {
+  stroke: #475569 !important;
+}
+
+.dark .multi-agent-night-surface svg.bg-white text,
+.dark .schedule-night-surface svg.bg-white text {
+  fill: #cbd5e1 !important;
+}
+
+.dark .schedule-night-surface .recharts-cartesian-axis-tick-value,
+.dark .schedule-night-surface .recharts-legend-item-text {
+  fill: #cbd5e1 !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .schedule-night-surface .recharts-cartesian-grid line {
+  stroke: #3b3c40 !important;
+}
+
+.dark .schedule-night-surface .recharts-default-tooltip {
+  background-color: #1f1f20 !important;
+  border-color: #3b3c40 !important;
+  color: #e5e7eb !important;
+}
+
+.dark .schedule-night-surface .recharts-tooltip-label,
+.dark .schedule-night-surface .recharts-tooltip-item {
+  color: #e5e7eb !important;
+}
+
+
+@layer base {
+
+  :root {
+    --background-login: #fff;
+
+    --text-color: rgba(17, 17, 17, 0.3);
+
+    --background-main: rgba(244, 245, 248, 1);
+
+    --background-main-content: rgba(255, 255, 255, 1);
+
+    --background-tip: white;
+
+    --background-tip-darkhover: #0055e3;
+
+    --background-prompt: hsla(0, 0%, 100%, 1);
+
+    --background-new: hsla(240, 14%, 99%, 1);
+
+    --nav-hover: white;
+
+    --header-icon: white;
+
+    --text-answer: #111;
+
+    --text-prompt: hsla(0, 0%, 18%, 1);
+
+    --search-input: hsla(220, 100%, 99%, 1);
+
+    --background: 0 0% 100%;
+    /* hsl(0 0% 100%) */
+    --foreground: 222.2 47.4% 11.2%;
+    /* hsl(222 47% 11%) */
+    --muted: 210 40% 98%;
+    /* hsl(210 40% 98%) */
+    --muted-foreground: 215.4 16.3% 46.9%;
+    /* hsl(215 16% 46%) */
+    --popover: 0 0% 100%;
+    /* hsl(0 0% 100%) */
+    --popover-foreground: 222.2 47.4% 11.2%;
+    /* hsl(222 47% 11%) */
+    --card: 0 0% 100%;
+    /* hsl(0 0% 100%) */
+    --card-foreground: 222.2 47.4% 11.2%;
+    --white: white;
+    /* hsl(222 47% 11%) */
+    --border: 214.3 21.8% 91.4%;
+    /* hsl(214 32% 91%) */
+    --input: 223 48% 44%;
+    /* hsl(214 32% 91%) */
+    --primary: 188 92% 42%;
+    /* hsl(188 92% 42%) */
+    --primary-foreground: 210 40% 98%;
+    /* hsl(210 40% 98%) */
+    --secondary: 210 40% 96.1%;
+    /* hsl(210 40% 96%) */
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* hsl(222 47% 11%) */
+    --accent: 210 30% 96.1%;
+    /* hsl(210 30% 96%) */
+    --accent-foreground: 222.2 47.4% 11.2%;
+    /* hsl(222 47% 11%) */
+    --destructive: 0 100% 50%;
+    /* hsl(0 100% 50%) */
+    --destructive-foreground: 210 40% 98%;
+    --black-button: 0 0% 7%;
+    /* hsl(215 20% 65%) */
+    --ring: 223, 48%, 44%, 0.35;
+    --radius: .58rem;
+    --round-btn-shadow: #00000063;
+
+    --error-background: #fef2f2;
+    --error-foreground: #991b1b;
+
+    --success-background: #f0fdf4;
+    --success-foreground: #14532d;
+
+    --info-background: #f0f4fd;
+    --info-foreground: #141653;
+
+    --high-indigo: #4338ca;
+    --medium-indigo: #6366f1;
+
+    --chat-bot-icon: #afe6ef;
+    --chat-user-icon: #aface9;
+
+    /* Colors that are shared in dark and light mode */
+    --blur-shared: #151923de;
+    --build-trigger: #dc735b;
+    --chat-trigger: #5c8be1;
+    --chat-trigger-disabled: #b4c3da;
+    --status-red: #ef4444;
+    --status-yellow: #eab308;
+    --status-green: #4ade80;
+    --status-blue: #2563eb;
+    --connection: #555;
+
+  }
+
+  .dark {
+    --background-login: #1B1B1B;
+
+    --text-color: rgba(255, 255, 255, 0.3);
+
+    --login-input: #272728;
+
+    --button: #024FE5;
+
+    --background-main: rgba(17, 17, 17, 1);
+
+    --background-main-content: rgba(27, 27, 27, 1);
+
+    --background-tip: rgba(33, 33, 34, 1);
+
+    --background-prompt: hsla(225, 4%, 20%, 1);
+
+    --background-new: hsla(0, 0%, 9%, 1);
+
+    --nav-hover: rgba(52, 53, 58, 1);
+
+    --header-icon: rgba(33, 33, 34, 1);
+
+    --text-answer: #F2F2F2;
+
+    --text-prompt: hsla(180, 2%, 90%, 1);
+
+    --search-input: hsla(225, 5%, 17%, 1);
+
+    --autoPages: hsla(230, 5%, 22%, 1);
+
+    --background-thumb: hsla(219, 100%, 88%, 1);
+
+    --background: 0 0% 7%;
+    /* hsl(0 0% 7%) */
+    --foreground: 0 0% 100%;
+    /* hsl(213 31% 91%) */
+
+    --muted: 0 0% 7%;
+    /* hsl(223 27% 11%) */
+    --muted-foreground: 215.4 16.3% 56.9%;
+    /* hsl(215 16% 56%) */
+
+    --popover: 225 5% 17%;
+    /* hsl(224 71% 4%) */
+    --popover-foreground: 215 20.2% 65.1%;
+    /* hsl(215 20% 65%) */
+
+    --card: 240 1% 13%;
+    /* hsl(224 71% 4%) */
+    --card-foreground: 213 31% 80%;
+    /* hsl(213 31% 91%) */
+
+    --white: white
+    --border: 216 24% 17%;
+    /* hsl(216 34% 17%) */
+    --input: 0 0% 100%;
+    /* hsl(216 34% 17%) */
+
+    --primary: 188 92% 42%;
+    /* hsl(188 92% 42%) */
+    --primary-foreground: 0 0% 100%;
+    /* hsl(222 47% 1%) */
+
+    --secondary: 222.2 37.4% 7.2%;
+    /* hsl(222 47% 11%) */
+    --secondary-foreground: 210 40% 80%;
+    /* hsl(210 40% 80%) */
+
+    --accent: 0 0% 11%;
+    /* hsl(216 34% 17%) */
+    --accent-foreground: 210 30% 98%;
+    /* hsl(210 40% 98%) */
+
+    --destructive: 0 81% 60%;
+    /* hsl(0 63% 31%) */
+    --destructive-foreground: 210 40% 98%;
+    /* hsl(210 40% 98%) */
+    --black-button: 0 0% 7%;
+
+    --ring: 216 24% 30%;
+    /* hsl(216 24% 30%) */
+
+    --radius: 0.5rem;
+
+    --round-btn-shadow: #00000063;
+
+    --success-background: #022c22;
+    --success-foreground: #ecfdf5;
+
+    --error-foreground: #fef2f2;
+    --error-background: #450a0a;
+
+    --info-foreground: #eff6ff;
+    --info-background: #172554;
+
+
+    --high-indigo: #4338ca;
+    --medium-indigo: #6366f1;
+
+    /* Colors that are shared in dark and light mode */
+    --blur-shared: #151923d2;
+    --build-trigger: #dc735b;
+    --chat-trigger: #5c8be1;
+    --chat-trigger-disabled: #2d3b54;
+    --status-red: #ef4444;
+    --status-yellow: #eab308;
+    --status-green: #4ade80;
+    --status-blue: #2563eb;
+    --connection: #555;
+
+    --chat-bot-icon: #235d70;
+    --chat-user-icon: #4f3d6e;
+
+  }
+}
